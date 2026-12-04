@@ -294,6 +294,75 @@ Every public pair agrees on unit (WME01), variant and series on both covers. Whe
 - `node scripts/test-past-papers.cjs --live`: **167 of 167** unique URLs answered 200, so `checked` moved to 17 November 2026.
 - **P1/P2/S1 statuses:** every restricted P1/P2/S1 entry was re-checked. All 2026 files still answer 401, and S1's October 2019 question paper still answers 401. No status is out of date.
 
+## Re-check of the 2026 sessions, 4–5 December 2026
+
+### Method
+
+- **2018 catalogue** (4 December): read in headless Chrome with Exam materials selected, the cookie banner declined and every series expanded. All **1006** items loaded, matching the page's own "Exam materials (1006)" (the same total as on 17 November). For each of the 24 entries for 2026, the listed question paper and mark scheme were recorded: URL, query string and listed date.
+- **HTTP:** every listed 2026 URL was requested with curl, HEAD then GET, without following redirects and without credentials. Nothing beyond the redirect was requested.
+- **New series or variants:** every question paper the catalogue lists for WMA11, WMA12, WST01 and WME01 (103 series/variant combinations) was compared with the data. All are already in the archive. The 6 `01R` items are the June 2024 regional papers already in the archive.
+- **Pearson's past-papers search** (`/en/support/support-topics/exams/past-papers.html`): read for International Advanced Level, Mathematics, for the S1/M1 October 2019 entries. Its series list has no "October 2019" for IAL. "November 2019" returns "There are no past papers currently available" under both "Mathematics" and "Mathematics (2018)". The same page still lists the June 2019 S1 and M1 papers at the URLs in the archive, so the search itself works.
+- **Live check** (5 December): `node scripts/test-past-papers.cjs --live`.
+
+### The 24 entries for 2026
+
+Every 2026 file is listed under `/content/dam/secure/silver/all-uk-and-international/international-advanced-level/mathematics/2018/exam-materials/` with a `?<number>` query. Every one answers **302 to the Edexcel Online login page** (`https://www.edexcelonline.com/Account/Login.aspx?…forwardResource=…`), on both HEAD and GET. Earlier audits recorded 401 for these files; Pearson now redirects to its login instead. No mark scheme is listed for October 2026.
+
+| Unit | Series | Variant | Question paper | Mark scheme | Action |
+| --- | --- | --- | --- | --- | --- |
+| P1 | January 2026 | 01 | `wma11-01-que-20260109.pdf` · ?15-digit query · listed 03 February 2026 · HEAD 302 / GET 302 | `wma11-01-rms-20260305.pdf` · ?15-digit query · listed 17 February 2026 · HEAD 302 / GET 302 | restricted (unchanged) |
+| P2 | January 2026 | 01 | `wma12-01-que-20260114.pdf` · ?15-digit query · listed 03 February 2026 · HEAD 302 / GET 302 | `wma12-01-rms-20260305.pdf` · ?15-digit query · listed 17 February 2026 · HEAD 302 / GET 302 | restricted (unchanged) |
+| S1 | January 2026 | 01 | `wst01-01-que-20260115.pdf` · ?15-digit query · listed 03 February 2026 · HEAD 302 / GET 302 | `wst01-01-rms-20260305.pdf` · ?14-digit query · listed 17 February 2026 · HEAD 302 / GET 302 | restricted (unchanged) |
+| M1 | January 2026 | 01 | `wme01-01-que-20260110.pdf` · ?15-digit query · listed 26 February 2026 · HEAD 302 / GET 302 | `wme01-01-rms-20260305.pdf` · ?15-digit query · listed 17 February 2026 · HEAD 302 / GET 302 | restricted (unchanged) |
+| P1 | January 2026 | 01A | `wma11-01a-que-20260109.pdf` · ?15-digit query · listed 03 February 2026 · HEAD 302 / GET 302 | `wma11-01a-rms-20260305.pdf` · ?15-digit query · listed 17 February 2026 · HEAD 302 / GET 302 | restricted (unchanged) |
+| P2 | January 2026 | 01A | `wma12-01a-que-20260114.pdf` · ?15-digit query · listed 03 February 2026 · HEAD 302 / GET 302 | `wma12-01a-rms-20260305.pdf` · ?14-digit query · listed 17 February 2026 · HEAD 302 / GET 302 | restricted (unchanged) |
+| S1 | January 2026 | 01A | `wst01-01a-que-20260115.pdf` · ?15-digit query · listed 03 February 2026 · HEAD 302 / GET 302 | `wst01-01a-rms-20260305.pdf` · ?15-digit query · listed 17 February 2026 · HEAD 302 / GET 302 | restricted (unchanged) |
+| M1 | January 2026 | 01A | `wme01-01a-que-20260110.pdf` · ?15-digit query · listed 03 February 2026 · HEAD 302 / GET 302 | `wme01-01a-rms-20260305.pdf` · ?15-digit query · listed 17 February 2026 · HEAD 302 / GET 302 | restricted (unchanged) |
+| P1 | June 2026 | 01 | `wma11-01-que-20260509.pdf` · ?15-digit query · listed 29 June 2026 · HEAD 302 / GET 302 | `wma11-01-rms-20260813.pdf` · ?15-digit query · listed 13 July 2026 · HEAD 302 / GET 302 | restricted (unchanged) |
+| P2 | June 2026 | 01 | `wma12-01-que-20260513.pdf` · ?14-digit query · listed 29 June 2026 · HEAD 302 / GET 302 | `wma12-01-rms-20260813.pdf` · ?15-digit query · listed 13 July 2026 · HEAD 302 / GET 302 | restricted (unchanged) |
+| S1 | June 2026 | 01 | `wst01-01-que-20260520.pdf` · ?15-digit query · listed 29 June 2026 · HEAD 302 / GET 302 | `wst01-01-rms-20260813.pdf` · ?15-digit query · listed 13 July 2026 · HEAD 302 / GET 302 | restricted (unchanged) |
+| M1 | June 2026 | 01 | `wme01-01-que-20260508.pdf` · ?15-digit query · listed 29 June 2026 · HEAD 302 / GET 302 | `wme01-01-rms-20260813.pdf` · ?15-digit query · listed 13 July 2026 · HEAD 302 / GET 302 | restricted (unchanged) |
+| P1 | June 2026 | 01A | `wma11-01a-que-20260509.pdf` · ?15-digit query · listed 29 June 2026 · HEAD 302 / GET 302 | `wma11-01a-rms-20260813.pdf` · ?14-digit query · listed 13 July 2026 · HEAD 302 / GET 302 | restricted (unchanged) |
+| P2 | June 2026 | 01A | `wma12-01a-que-20260513.pdf` · ?15-digit query · listed 29 June 2026 · HEAD 302 / GET 302 | `wma12-01a-rms-20260813.pdf` · ?15-digit query · listed 13 July 2026 · HEAD 302 / GET 302 | restricted (unchanged) |
+| S1 | June 2026 | 01A | `wst01-01a-que-20260520.pdf` · ?15-digit query · listed 29 June 2026 · HEAD 302 / GET 302 | `wst01-01a-rms-20260813.pdf` · ?15-digit query · listed 13 July 2026 · HEAD 302 / GET 302 | restricted (unchanged) |
+| M1 | June 2026 | 01A | `wme01-01a-que-20260508.pdf` · ?15-digit query · listed 29 June 2026 · HEAD 302 / GET 302 | `wme01-01a-rms-20260813.pdf` · ?15-digit query · listed 13 July 2026 · HEAD 302 / GET 302 | restricted (unchanged) |
+| P1 | October 2026 | 01 | `wma11-01-que-20261010.pdf` · ?14-digit query · listed 10 November 2026 · HEAD 302 / GET 302 | not listed | restricted (unchanged) |
+| P2 | October 2026 | 01 | `wma12-01-que-20261016.pdf` · ?15-digit query · listed 10 November 2026 · HEAD 302 / GET 302 | not listed | restricted (unchanged) |
+| S1 | October 2026 | 01 | `wst01-01-que-20261020.pdf` · ?14-digit query · listed 10 November 2026 · HEAD 302 / GET 302 | not listed | restricted (unchanged) |
+| M1 | October 2026 | 01 | `wme01-01-que-20261014.pdf` · ?15-digit query · listed 10 November 2026 · HEAD 302 / GET 302 | not listed | restricted (unchanged) |
+| P1 | October 2026 | 01A | `wma11-01a-que-20261010.pdf` · ?15-digit query · listed 10 November 2026 · HEAD 302 / GET 302 | not listed | restricted (unchanged) |
+| P2 | October 2026 | 01A | `wma12-01a-que-20261016.pdf` · ?15-digit query · listed 10 November 2026 · HEAD 302 / GET 302 | not listed | restricted (unchanged) |
+| S1 | October 2026 | 01A | `wst01-01a-que-20261020.pdf` · ?15-digit query · listed 10 November 2026 · HEAD 302 / GET 302 | not listed | restricted (unchanged) |
+| M1 | October 2026 | 01A | `wme01-01a-que-20261014.pdf` · ?15-digit query · listed 10 November 2026 · HEAD 302 / GET 302 | not listed | restricted (unchanged) |
+
+No 2026 question paper or mark scheme is public, so no entry changed. The existing notes are still accurate: October 2026 has "no mark scheme is listed yet", and January and June 2026 "require registered-centre access".
+
+**Dates Pearson shows**, as a guide to when to check again:
+
+- January 2026: question papers listed on 3 February 2026 (M1 01: 26 February), mark schemes on 17 February, examiner reports on 10 March.
+- June 2026: question papers on 29 June 2026, mark schemes on 13 July, examiner reports on 17 August.
+- October 2026: question papers on 10 November 2026; no mark scheme or examiner report yet.
+- **For comparison, October 2025** became public on **4 November 2026**, about a year after the exam: its question papers, mark schemes and examiner reports moved to the public `/content/dam/pdf/…/Exam-materials/` folder with that listed date. On that pattern, January 2026 would be expected around February 2027 and June 2026 around summer 2027.
+
+### Older entries that are not public
+
+- **S1 and M1 October 2019** (`restricted`): Pearson's past-papers search no longer lists these papers (see Method), so their question-paper URLs in the registered-centre area could not be re-read, and no public copy was found. Both public mark schemes still answer 200 (`WST01_01_msc_20191023.pdf` and `WME01_01_msc_20191105.pdf` in the 2013 folder), but the question paper cannot be read, so the entries stay `restricted` and the mark schemes stay unlinked.
+- **Every other non-public entry** is `cancelled` (June 2020), `not-offered` (P2 January 2019), `assessment` (June 2021) or `specimen`. These have nothing to re-check against the catalogue; the `assessment` and `specimen` links answered 200 in the live check.
+- **P2 October 2019** (`public`, `ial-wma12-01-nov19.pdf`) is not listed under "November 2019" either, but both of its archived URLs still answer 200, so it stays as it is.
+- No entry changed status.
+
+### Live check and counts
+
+- `node scripts/test-past-papers.cjs --live`: **167 of 167** unique URLs answered 200, so `checked` moved to 5 December 2026.
+- Counts are unchanged:
+
+| Unit | Default view | All versions |
+| --- | --- | --- |
+| P1 | 25 entries · 21 pairs | 31 · 24 |
+| P2 | 25 · 20 | 31 · 23 |
+| S1 | 24 · 19 | 28 · 20 |
+| M1 | 24 · 19 | 28 · 20 |
+
 ## Maintaining the archive
 
 1. **Open both covers before adding a pair.** The unit code, session, year and variant must match on the question paper and the mark scheme. If the log numbers differ, compare the first question.

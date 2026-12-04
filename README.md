@@ -17,7 +17,8 @@ Open `index.html` to choose a track. P3 and P4 notes are planned, not yet availa
 
 ## Features
 
-- **Search** (press `/` or Ctrl/⌘ K on any page except 1H and 2H): finds topics, sub-sections and worked examples across the IAL notes. It reads the notes pages in the browser when first opened; there is no search index to rebuild.
+- **Search** (press `/` or Ctrl/⌘ K on any page except 1H and 2H): finds topics, sub-sections and worked examples across the IAL notes, and topics and cards in the IGCSE 1H and 2H notes. The IAL pages are read in the browser when search first opens. The IGCSE entries come from `assets/igcse-index.js`: if 1H or 2H changes, run `node scripts/build-igcse-index.cjs` (and `--check` to confirm it is current).
+- **A friendly 404 page** with search and links to each course, link previews (Open Graph) for sharing, a favicon, `robots.txt` and `sitemap.xml`.
 - **Worked examples** open in full or one step at a time ("Step by step").
 - **Revision progress**: each IAL topic ends with an "I've revised this topic" checkbox. Ticks show in the sidebar and as progress bars on the portal, which also offers "Continue where you left off".
 - **Past-paper record**: tick a paper as done and enter a mark out of 75; the archive shows the count, average and best mark for the unit.

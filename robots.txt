@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://igcse-maths-notes.vercel.app/sitemap.xml
