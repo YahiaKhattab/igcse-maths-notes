@@ -29,6 +29,8 @@ function text(html) {
     .replace(/\s+/g, ' ')
     .trim();
 }
+// Git's core.autocrlf can check files out with CRLF on Windows; compare and hash as committed (LF).
+const lf = s => s.replace(/\r\n/g, '\n');
 // "A — Expansion" → "Expansion": the letter is the card's order within the topic, not its name.
 const cardTitle = t => t.replace(/^[A-Z]{1,2}\s*[—–-]\s*/, '');
 
@@ -36,7 +38,7 @@ function build() {
   const source = {};
   const entries = [];
   for (const page of PAGES) {
-    const html = fs.readFileSync(path.join(ROOT, page.file), 'utf8');
+    const html = lf(fs.readFileSync(path.join(ROOT, page.file), 'utf8'));
     source[page.id] = crypto.createHash('sha256').update(html).digest('hex');
     const starts = [...html.matchAll(/<div class="section" id="([^"]+)">/g)];
     starts.forEach((m, i) => {
@@ -61,7 +63,7 @@ function build() {
 
 const content = build();
 if (process.argv.includes('--check')) {
-  const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
+  const current = fs.existsSync(OUT) ? lf(fs.readFileSync(OUT, 'utf8')) : '';
   if (current !== content) {
     console.error('FAIL: assets/igcse-index.js is missing or out of date with the IGCSE pages. Run: node scripts/build-igcse-index.cjs');
     process.exit(1);
