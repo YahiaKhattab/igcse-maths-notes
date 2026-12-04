@@ -312,7 +312,7 @@
       Object.assign(input, { type: 'search', id: 'search-input', placeholder: 'Search topics, methods, worked examples…', autocomplete: 'off', spellcheck: false });
       input.setAttribute('enterkeyhint', 'go');
       input.setAttribute('aria-describedby', 'search-status');
-      const close = el('button', 'search-close', 'Esc'); close.type = 'button'; close.setAttribute('aria-label', 'Close search');
+      const close = el('button', 'search-close', 'Esc'); close.type = 'button'; close.setAttribute('aria-label', 'Esc, close search'); // the name contains the visible text (WCAG 2.5.3)
       close.addEventListener('click', () => dialog.close());
       head.append(svgIcon(ICON_SEARCH), label, input, close);
       body = el('div', 'search-body');
