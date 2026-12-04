@@ -3,93 +3,209 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A two-track revision portal for Pearson Edexcel International GCSE Mathematics A and International A Level Mathematics.">
-  <title>Edexcel International Mathematics Notes Portal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="description" content="Revision notes, worked examples and paired past papers for Pearson Edexcel International GCSE Mathematics A and International A Level Mathematics.">
+  <title>Maths Notes · Edexcel International Mathematics revision</title>
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/source-serif-4-400.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
   <style>
-    :root {
-      --navy:#0b1730;--paper:#f3eee1;--card:#fffdf8;--white:#fff;--ink:#20283b;--ink-soft:#5b6478;
-      --line:#d9cfbb;--line-soft:#e9e2d4;--igcse:#0e7c7b;--igcse-dark:#075e5d;--igcse-soft:#dff1ef;
-      --ial:#a85424;--ial-dark:#7e3814;--ial-soft:#f7e7d8;--planned:#777b86;--planned-soft:#edebe5;
-      --gold:#d4a244;--radius-lg:22px;--radius:14px;--display:'Space Grotesk',sans-serif;
-      --serif:Georgia,'Iowan Old Style',serif;--mono:'IBM Plex Mono',monospace;
+    /* ---------- Portal page ---------- */
+    .wrap{width:min(1120px,calc(100% - 2 * var(--s5)));margin-inline:auto;}
+
+    .hero{background:var(--brand);color:var(--on-brand);position:relative;overflow:hidden;}
+    .hero::before{
+      content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+      background-image:linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px);
+      background-size:36px 36px;
+      -webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent);
     }
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--serif)}
-    a{color:inherit}a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-    .masthead{background:var(--navy);color:#edf1f8;position:relative;overflow:hidden}
-    .masthead::before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:42px 42px;pointer-events:none}
-    .topbar,.hero-inner,main{width:min(1120px,calc(100% - 40px));margin-inline:auto}
-    .topbar{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid rgba(255,255,255,.12);position:relative;z-index:1}
-    .brand{font:700 1rem var(--display);letter-spacing:-.02em}.brand small{color:#91a5c7;font:500 .72rem var(--mono);letter-spacing:.09em;margin-left:9px;text-transform:uppercase}
-    .track-nav{display:flex;gap:8px;font:.77rem var(--mono)}.track-nav a{border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#c5d0e4;padding:7px 12px;text-decoration:none;transition:.18s}
-    .track-nav a:hover{background:rgba(255,255,255,.1);color:var(--white)}
-    .hero-inner{padding:54px 0 58px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.6fr);gap:56px;align-items:end;position:relative;z-index:1}
-    .eyebrow{color:var(--gold);font:.76rem var(--mono);letter-spacing:.15em;margin:0 0 14px;text-transform:uppercase}
-    h1{font:700 clamp(2.1rem,5vw,4.2rem)/1.02 var(--display);letter-spacing:-.045em;margin:0;max-width:12ch}
-    .hero-copy{color:#b8c5dc;font-size:1.04rem;margin:20px 0 0;max-width:58ch}
-    .availability{display:grid;grid-template-columns:1fr 1fr;gap:10px}.availability-item{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px;background:rgba(255,255,255,.04)}
-    .availability-item strong{display:block;color:var(--white);font:700 1.65rem/1 var(--display)}.availability-item span{display:block;color:#8fa2c2;font:.68rem var(--mono);letter-spacing:.08em;margin-top:8px;text-transform:uppercase}
-    main{padding-block:46px 88px}.portal-intro{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:36px}
-    .track-jump{align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);display:grid;grid-template-columns:auto 1fr auto;gap:16px;min-height:98px;padding:18px;text-decoration:none;transition:.18s}
-    .track-jump:hover{box-shadow:0 14px 32px rgba(11,23,48,.11);transform:translateY(-2px)}.track-jump .number{align-items:center;border-radius:50%;color:var(--white);display:flex;font:600 .78rem var(--mono);height:44px;justify-content:center;width:44px}
-    .track-jump.igcse .number{background:var(--igcse)}.track-jump.ial .number{background:var(--ial)}.track-jump strong{display:block;font:600 1rem/1.25 var(--display)}
-    .track-jump small{color:var(--ink-soft);display:block;font:.7rem var(--mono);margin-top:5px}.track-jump .arrow{color:var(--ink-soft);font:1.3rem var(--display)}
-    .qualification{background:rgba(255,253,248,.62);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;scroll-margin-top:20px}.qualification+.qualification{margin-top:30px}
-    .qualification-header{display:grid;grid-template-columns:1fr auto;gap:32px;padding:30px 32px 28px;border-bottom:1px solid var(--line)}
-    .qualification.igcse{border-top:7px solid var(--igcse)}.qualification.ial{border-top:7px solid var(--ial)}
-    .qualification-code{font:600 .72rem var(--mono);letter-spacing:.12em;margin:0 0 9px;text-transform:uppercase}.igcse .qualification-code{color:var(--igcse-dark)}.ial .qualification-code{color:var(--ial-dark)}
-    .qualification h2{color:var(--navy);font:700 clamp(1.55rem,3vw,2.2rem)/1.15 var(--display);letter-spacing:-.025em;margin:0}.qualification-summary{color:var(--ink-soft);margin:11px 0 0;max-width:68ch}
-    .structure-note{align-self:start;border-radius:10px;font:.72rem/1.5 var(--mono);max-width:240px;padding:11px 13px}.igcse .structure-note{background:var(--igcse-soft);color:var(--igcse-dark)}.ial .structure-note{background:var(--ial-soft);color:var(--ial-dark)}
-    .qualification-body{padding:30px 32px 34px}.group+.group{margin-top:30px}.group-heading{align-items:center;display:flex;gap:12px;margin:0 0 15px}.group-heading h3{color:var(--navy);font:600 1rem var(--display);margin:0}.group-heading span{color:var(--ink-soft);font:.67rem var(--mono)}
-    .group-heading::after{background:var(--line);content:"";flex:1;height:1px}.paper-grid{display:grid;gap:15px;grid-template-columns:repeat(2,minmax(0,1fr))}
-    .paper-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);color:inherit;display:flex;flex-direction:column;min-height:225px;overflow:hidden;position:relative;text-decoration:none;transition:.18s}
-    a.paper-card:hover{box-shadow:0 12px 26px rgba(11,23,48,.1);transform:translateY(-2px)}.igcse a.paper-card:hover{border-color:var(--igcse)}.ial a.paper-card:hover{border-color:var(--ial)}
-    .paper-card::before{content:"";height:5px;inset:0 0 auto;position:absolute}.igcse .paper-card::before{background:var(--igcse)}.ial .paper-card::before{background:var(--ial)}.paper-card.planned::before{background:var(--planned)}
-    .paper-card.planned{background:rgba(255,255,255,.48);border-style:dashed;color:var(--ink-soft)}.paper-content{display:flex;flex:1;flex-direction:column;padding:23px 20px 18px}
-    .paper-topline{align-items:center;display:flex;font:.68rem var(--mono);justify-content:space-between;letter-spacing:.06em;margin-bottom:14px}.paper-code{color:var(--ink-soft)}
-    .status{border-radius:999px;font-weight:600;padding:4px 8px;text-transform:uppercase}.igcse .status.ready{background:var(--igcse-soft);color:var(--igcse-dark)}.ial .status.ready{background:var(--ial-soft);color:var(--ial-dark)}.status.planned{background:var(--planned-soft);color:var(--planned)}
-    .paper-card h4{color:var(--navy);font:700 1.32rem/1.2 var(--display);letter-spacing:-.015em;margin:0}.paper-card p{color:var(--ink-soft);font-size:.88rem;line-height:1.55;margin:9px 0 18px}
-    .paper-footer{align-items:center;border-top:1px dashed var(--line-soft);display:flex;font:.68rem var(--mono);gap:12px;justify-content:space-between;margin-top:auto;padding-top:13px}.paper-footer .open{font-weight:600}.igcse .paper-footer .open{color:var(--igcse-dark)}.ial .paper-footer .open{color:var(--ial-dark)}.planned .paper-footer .open{color:var(--planned)}
-    .portal-note{border-left:4px solid var(--gold);color:var(--ink-soft);font-size:.88rem;margin:34px 0 0;padding:5px 0 5px 15px}footer{background:var(--navy);color:#97a7c2;font:.7rem var(--mono);padding:26px 20px;text-align:center}
-    .archive-link{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--navy);color:var(--white);padding:20px 22px;border-radius:14px;text-decoration:none;margin-bottom:28px;font-family:var(--display)}.archive-link strong{display:block;font-size:1.1rem}.archive-link small{display:block;color:#c5d0e4;font-size:.875rem;margin-top:4px}.archive-link:hover{background:#182b4c}.archive-link>span:last-child{font-size:.875rem;flex-shrink:0}.track-nav{flex-wrap:wrap}
-    @media(max-width:860px){.hero-inner{grid-template-columns:1fr;gap:28px}.availability{max-width:380px}.qualification-header{grid-template-columns:1fr;gap:18px}.structure-note{max-width:none}}
-    @media(max-width:480px){.archive-link{align-items:flex-start;flex-direction:column;gap:12px}}
-    @media(max-width:640px){.topbar,.hero-inner,main{width:min(100% - 28px,1120px)}.topbar{align-items:flex-start;flex-direction:column;padding-block:16px}.brand small{display:block;margin:2px 0 0}.track-nav{width:100%}.track-nav a{flex:1;text-align:center}.hero-inner{padding-block:42px 46px}.portal-intro,.paper-grid{grid-template-columns:1fr}.qualification-header,.qualification-body{padding-inline:20px}.paper-card{min-height:0}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+    .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:var(--s12);align-items:center;padding:var(--s12) 0 var(--s12);}
+    .eyebrow{margin:0 0 var(--s3);font:500 .8125rem/1.4 var(--font-mono);color:var(--gold);letter-spacing:.02em;}
+    .hero h1{margin:0;font:700 clamp(2.2rem,5.2vw,3.6rem)/1.02 var(--font-ui);letter-spacing:-.035em;max-width:15ch;}
+    .hero-copy{margin:var(--s4) 0 0;max-width:52ch;font-size:1.12rem;line-height:1.6;color:var(--on-brand-2);}
+    .hero-search{
+      display:flex;align-items:center;gap:12px;width:min(560px,100%);min-height:56px;margin-top:var(--s6);padding:0 12px 0 18px;
+      border:1px solid rgba(255,255,255,.22);border-radius:var(--r);background:rgba(255,255,255,.08);color:#dfe5f1;
+      font:500 1rem/1.2 var(--font-ui);text-align:left;transition:background-color .15s ease,border-color .15s ease;
+    }
+    .hero-search:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.35);}
+    .hero-search svg{width:20px;height:20px;flex-shrink:0;}
+    .hero-search span{flex:1;}
+    .hero-search kbd{background:transparent;color:#cdd6e6;border-color:rgba(255,255,255,.3);}
+    .hero :focus-visible{outline-color:var(--focus-on-brand);}
+    .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s4);}
+    .quick a{
+      display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:var(--r-pill);
+      border:1px solid rgba(255,255,255,.2);color:#e8ecf4;text-decoration:none;font:500 var(--text-sm)/1 var(--font-ui);
+    }
+    .quick a:hover{background:rgba(255,255,255,.1);}
+    .quick .dot{width:8px;height:8px;border-radius:50%;}
+    .dot-igcse{background:#5cc4bf;}
+    .dot-ial{background:#f0a27a;}
+
+    .hero-side{display:flex;flex-direction:column;gap:var(--s3);}
+    .continue-link{
+      display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:var(--s4) var(--s5);
+      border-radius:var(--r);background:var(--surface);color:var(--ink);text-decoration:none;box-shadow:var(--shadow-2);
+      font-family:var(--font-ui);
+    }
+    .continue-link:hover .continue-title{text-decoration:underline;text-underline-offset:3px;}
+    .continue-kicker{font-size:var(--text-xs);font-weight:600;color:var(--green);}
+    .continue-title{font-weight:700;font-size:1.1rem;line-height:1.3;}
+    .continue-meta{font-size:var(--text-xs);color:var(--ink-3);}
+    .continue-arrow{grid-column:2;grid-row:1 / span 3;font-size:1.4rem;color:var(--ink-3);}
+    .features{margin:0;padding:var(--s4) var(--s5);list-style:none;border:1px solid rgba(255,255,255,.14);border-radius:var(--r);background:rgba(255,255,255,.04);font:400 var(--text-sm)/1.5 var(--font-ui);color:var(--on-brand-2);}
+    .features li{display:flex;gap:10px;padding:6px 0;}
+    .features li::before{content:"✓";color:var(--gold);font-weight:700;}
+    .features strong{color:var(--on-brand);font-weight:600;}
+
+    main{padding:var(--s12) 0 0;}
+    .track{scroll-margin-top:calc(var(--appbar-h) + 12px);}
+    .track + .track{margin-top:var(--s16);}
+    .track-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s3) var(--s8);margin-bottom:var(--s6);}
+    .track-code{display:inline-flex;align-items:center;gap:8px;margin:0 0 var(--s2);font:500 .8125rem/1.4 var(--font-mono);}
+    .track-code::before{content:"";width:10px;height:10px;border-radius:3px;background:currentColor;}
+    .igcse .track-code{color:var(--igcse);}
+    .ial .track-code{color:var(--ial);}
+    .track h2{margin:0;font:700 clamp(1.6rem,3.4vw,2.25rem)/1.12 var(--font-ui);letter-spacing:-.03em;}
+    .track-summary{margin:var(--s2) 0 0;max-width:62ch;color:var(--ink-2);}
+    .group + .group{margin-top:var(--s8);}
+    .group-title{display:flex;align-items:center;gap:var(--s3);margin:0 0 var(--s3);font:600 var(--text-md)/1.3 var(--font-ui);color:var(--ink-2);}
+    .group-title::after{content:"";flex:1;height:1px;background:var(--line);}
+
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4);}
+    .unit-card{
+      position:relative;display:flex;flex-direction:column;gap:var(--s2);padding:var(--s5);min-height:200px;
+      background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+      transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease;
+    }
+    .unit-card::before{content:"";position:absolute;left:var(--s5);right:var(--s5);top:-1px;height:3px;border-radius:0 0 3px 3px;}
+    .igcse .unit-card::before{background:var(--igcse);}
+    .ial .unit-card::before{background:var(--ial);}
+    .unit-card:not(.planned):hover{box-shadow:var(--shadow-2);transform:translateY(-2px);}
+    .igcse .unit-card:not(.planned):hover{border-color:var(--igcse);}
+    .ial .unit-card:not(.planned):hover{border-color:var(--ial);}
+    .unit-card:focus-within{box-shadow:var(--shadow-2);}
+    .unit-top{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);}
+    .unit-code{font:500 .8125rem/1.4 var(--font-mono);color:var(--ink-3);}
+    .badge{padding:2px 9px;border-radius:var(--r-pill);background:var(--surface-3);color:var(--ink-2);font:600 .75rem/1.5 var(--font-ui);}
+    .unit-card h4{margin:2px 0 0;font:700 1.35rem/1.2 var(--font-ui);letter-spacing:-.02em;}
+    .card-link{color:var(--ink);text-decoration:none;}
+    .card-link::after{content:"";position:absolute;inset:0;border-radius:inherit;}
+    .card-link:focus-visible{outline:none;}
+    .card-link:focus-visible::after{outline:3px solid var(--focus);outline-offset:2px;}
+    .unit-card p{margin:0;color:var(--ink-2);font-size:1rem;line-height:1.55;}
+    .unit-card .progress{margin-top:var(--s2);}
+    .unit-foot{
+      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s4);
+      margin-top:auto;padding-top:var(--s3);border-top:1px solid var(--line);font:500 var(--text-sm)/1.4 var(--font-ui);color:var(--ink-3);
+    }
+    .unit-open{font-weight:600;}
+    .igcse .unit-open{color:var(--igcse);}
+    .ial .unit-open{color:var(--ial);}
+    .card-secondary{
+      position:relative;z-index:1;display:inline-flex;align-items:center;min-height:40px;padding:0 12px;margin:-8px -8px -8px 0;
+      border-radius:var(--r-sm);color:var(--ink-2);font-weight:600;text-decoration:none;
+    }
+    .card-secondary:hover{background:var(--surface-2);color:var(--ink);}
+    .foot-actions{display:flex;align-items:center;gap:var(--s2);}
+    .unit-card.planned{min-height:0;background:transparent;border-style:dashed;}
+    .unit-card.planned::before{display:none;}
+    .unit-card.planned h4{color:var(--ink-2);font-size:1.15rem;}
+    .unit-card.planned p{font-size:.95rem;color:var(--ink-3);}
+
+    .archive{
+      position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--s4) var(--s5);
+      margin-bottom:var(--s8);padding:var(--s5) var(--s6);border-radius:var(--r-lg);
+      background:var(--brand);color:var(--on-brand);text-decoration:none;
+    }
+    .archive:hover{background:var(--brand-2);}
+    .archive:focus-visible{outline-offset:3px;}
+    .archive-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.1);color:var(--gold);}
+    .archive-icon svg{width:24px;height:24px;}
+    .archive strong{display:block;font:700 1.2rem/1.25 var(--font-ui);}
+    .archive small{display:block;margin-top:4px;color:var(--on-brand-2);font:400 var(--text-sm)/1.5 var(--font-ui);}
+    .archive-go{font:600 var(--text-sm)/1 var(--font-ui);white-space:nowrap;}
+    :root[data-theme="dark"] .archive{background:#1b2a4a;}
+
+    .portal-note{margin:var(--s12) 0 0;padding:var(--s4) var(--s5);border-radius:var(--r);background:var(--surface-2);color:var(--ink-2);font:400 var(--text-sm)/1.6 var(--font-ui);}
+
+    @media (max-width:860px){
+      .hero .wrap{grid-template-columns:1fr;gap:var(--s6);padding:var(--s8) 0 var(--s10);}
+      .features{display:none;}
+    }
+    @media (max-width:700px){
+      .appbar-nav{display:none;}
+      .grid{grid-template-columns:1fr;}
+      .unit-card{min-height:0;}
+      .archive{grid-template-columns:1fr;padding:var(--s5);}
+      .archive-icon{display:none;}
+      main{padding-top:var(--s8);}
+    }
+    @media (max-width:520px){
+      .hero .wrap{padding:var(--s6) 0 var(--s8);}
+      .hero h1{font-size:2.05rem;}
+      .hero-copy{font-size:1.02rem;margin-top:var(--s3);}
+      .hero-search{margin-top:var(--s5);}
+    }
+    @media (max-width:420px){
+      .wrap{width:calc(100% - 2 * var(--s4));}
+      .hero-search{min-height:52px;font-size:.95rem;}
+      .hero-search kbd{display:none;}
+    }
   </style>
 </head>
 <body>
-  <header class="masthead">
-    <div class="topbar">
-      <div class="brand">Maths Notes <small>Pearson Edexcel International</small></div>
-      <nav class="track-nav" aria-label="Qualification tracks"><a href="#igcse-track">4MA1 track</a><a href="#ial-track">IAL track</a><a href="past-papers.html">Past papers</a></nav>
-    </div>
-    <div class="hero-inner">
-      <div>
-        <p class="eyebrow">Combined revision portal</p>
-        <h1>Choose your qualification first.</h1>
-        <p class="hero-copy">International GCSE and International A Level are separate routes. Select the correct track below, then open the paper or unit you are studying.</p>
-      </div>
-      <div class="availability" aria-label="Portal availability">
-        <div class="availability-item"><strong>6</strong><span>Notes available</span></div>
-        <div class="availability-item"><strong>2</strong><span>Planned next</span></div>
-      </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="appbar">
+    <a class="brand" href="index.html" aria-current="page"><span class="brand-mark" aria-hidden="true">&sum;</span><span class="brand-name">Maths Notes</span></a>
+    <nav class="appbar-nav" aria-label="Main">
+      <a class="appbar-link" href="#igcse-track">International GCSE</a>
+      <a class="appbar-link" href="#ial-track">International A Level</a>
+      <a class="appbar-link" href="past-papers.html">Past papers</a>
+    </nav>
+    <span class="appbar-spacer"></span>
+    <div class="appbar-tools">
+      <button class="search-launch" type="button" data-search-open aria-label="Search notes" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"/><path d="M21 21l-4.35-4.35"/></svg><span>Search notes</span><kbd>/</kbd></button>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme" hidden><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></button>
     </div>
   </header>
 
-  <main>
-    <nav class="portal-intro" aria-label="Choose a qualification">
-      <a class="track-jump igcse" href="#igcse-track"><span class="number">01</span><span><strong>International GCSE Mathematics A</strong><small>4MA1 · Higher tier</small></span><span class="arrow" aria-hidden="true">↓</span></a>
-      <a class="track-jump ial" href="#ial-track"><span class="number">02</span><span><strong>International AS/A Level Mathematics</strong><small>2018 specification · Unit-based route</small></span><span class="arrow" aria-hidden="true">↓</span></a>
-    </nav>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Pearson Edexcel International · Revision notes</p>
+        <h1 id="hero-title">Maths revision, organised for the exam.</h1>
+        <p class="hero-copy">Notes, step-by-step worked examples, formula sheets and paired past papers for International GCSE Mathematics A and International A Level Mathematics.</p>
+        <button class="hero-search" type="button" data-search-open aria-label="Search the A Level notes" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"/><path d="M21 21l-4.35-4.35"/></svg><span>Search the A Level notes, e.g. “binomial” or “friction”</span><kbd>/</kbd></button>
+        <nav class="quick" aria-label="Jump to">
+          <a href="#igcse-track"><span class="dot dot-igcse" aria-hidden="true"></span>International GCSE · 4MA1</a>
+          <a href="#ial-track"><span class="dot dot-ial" aria-hidden="true"></span>International A Level</a>
+          <a href="past-papers.html">Past papers →</a>
+        </nav>
+      </div>
+      <div class="hero-side">
+        <div data-continue hidden></div>
+        <ul class="features" aria-label="What's here">
+          <li><span><strong>Worked examples</strong> you can reveal one step at a time</span></li>
+          <li><span><strong>Formula sheets</strong> marking what the booklet gives you</span></li>
+          <li><span><strong>Past papers</strong> paired with their mark schemes</span></li>
+          <li><span><strong>Progress</strong> saved in this browser as you revise</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-    <section class="qualification igcse" id="igcse-track" aria-labelledby="igcse-heading">
-      <header class="qualification-header">
-        <div><p class="qualification-code">Track 01 · Qualification code 4MA1</p><h2 id="igcse-heading">International GCSE Mathematics A</h2></div>
-      </header>
-      <div class="qualification-body">
+  <main id="main" class="wrap">
+    <section class="track igcse" id="igcse-track" aria-labelledby="igcse-heading">
+      <div class="track-head">
+        <div>
+          <p class="track-code">Qualification code 4MA1</p>
+          <h2 id="igcse-heading">International GCSE Mathematics A</h2>
+        </div>
+      </div>
         <!-- Foundation placeholders retained for possible future use.
         <div class="group">
           <div class="group-heading"><h3>Foundation tier</h3><span>Grades 1–5 · Notes planned</span></div>
@@ -99,42 +215,99 @@
           </div>
         </div>
         -->
-        <div class="group">
-          <div class="group-heading"><h3>Higher tier</h3><span>Notes available</span></div>
-          <div class="paper-grid">
-            <a class="paper-card" href="Final revision 1H notes.html" data-qualification="4MA1" data-tier="higher" data-status="available"><div class="paper-content"><div class="paper-topline"><span class="paper-code">4MA1 · 1H</span><span class="status ready">Available</span></div><h4>Paper 1H</h4><p>Higher-tier Paper 1 revision across number, algebra, geometry and statistics.</p><div class="paper-footer"><span>2 hours · 100 marks</span><span class="open">Open notes →</span></div></div></a>
-            <a class="paper-card" href="Final_revision_2H_notes -1.html" data-qualification="4MA1" data-tier="higher" data-status="available"><div class="paper-content"><div class="paper-topline"><span class="paper-code">4MA1 · 2H</span><span class="status ready">Available</span></div><h4>Paper 2H</h4><p>Higher-tier Paper 2 revision across number, algebra, geometry and statistics.</p><div class="paper-footer"><span>2 hours · 100 marks</span><span class="open">Open notes →</span></div></div></a>
-          </div>
+      <div class="group">
+        <h3 class="group-title">Higher tier</h3>
+        <div class="grid">
+          <article class="unit-card" data-qualification="4MA1" data-tier="higher" data-status="available">
+            <div class="unit-top"><span class="unit-code">4MA1 · 1H</span></div>
+            <h4><a class="card-link" href="Final revision 1H notes.html" data-remember="Paper 1H notes">Paper 1H</a></h4>
+            <p>Higher-tier Paper 1 revision across number, algebra, geometry and statistics.</p>
+            <div class="unit-foot"><span>2 hours · 100 marks</span><span class="unit-open" aria-hidden="true">Open notes →</span></div>
+          </article>
+          <article class="unit-card" data-qualification="4MA1" data-tier="higher" data-status="available">
+            <div class="unit-top"><span class="unit-code">4MA1 · 2H</span></div>
+            <h4><a class="card-link" href="Final_revision_2H_notes -1.html" data-remember="Paper 2H notes">Paper 2H</a></h4>
+            <p>Higher-tier Paper 2 revision across number, algebra, geometry and statistics.</p>
+            <div class="unit-foot"><span>2 hours · 100 marks</span><span class="unit-open" aria-hidden="true">Open notes →</span></div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="qualification ial" id="ial-track" aria-labelledby="ial-heading">
-      <header class="qualification-header">
-        <div><p class="qualification-code">Track 02 · International A Level 2018</p><h2 id="ial-heading">International AS/A Level Mathematics</h2></div>
-      </header>
-      <div class="qualification-body">
-        <div class="group">
-          <a class="archive-link" href="past-papers.html"><span><strong>IAL past papers</strong><small>P1, P2, S1 and M1 · Question papers and matching mark schemes · Official Pearson links</small></span><span>Browse archive →</span></a>
-          <div class="group-heading"><h3>Pure mathematics</h3><span>P1 and P2 available</span></div>
-          <div class="paper-grid">
-            <a class="paper-card" href="pure-mathematics-1.html" data-qualification="IAL-2018" data-unit="WMA11" data-status="available"><div class="paper-content"><div class="paper-topline"><span class="paper-code">WMA11 · P1</span><span class="status ready">Available</span></div><h4>Pure Mathematics 1</h4><p>Algebra and functions, coordinate geometry, trigonometry, differentiation and integration.</p><div class="paper-footer"><span>1 h 30 min · 75 marks</span><span class="open">Open notes →</span></div></div></a>
-            <a class="paper-card" href="pure-mathematics-2.html" data-qualification="IAL-2018" data-unit="WMA12" data-status="available"><div class="paper-content"><div class="paper-topline"><span class="paper-code">WMA12 · P2</span><span class="status ready">Available</span></div><h4>Pure Mathematics 2</h4><p>Proof, algebraic methods, circles, sequences and series, logarithms, trigonometry and P1 calculus applications.</p><div class="paper-footer"><span>1 h 30 min · 75 marks</span><span class="open">Open notes →</span></div></div></a>
-            <article class="paper-card planned" data-qualification="IAL-2018" data-unit="WMA13" data-status="planned"><div class="paper-content"><div class="paper-topline"><span class="paper-code">WMA13 · P3</span><span class="status planned">Planned</span></div><h4>Pure Mathematics 3</h4><p>Later pure mathematics content, including advanced algebra, trigonometry and calculus.</p><div class="paper-footer"><span>Future unit</span><span class="open">Coming later</span></div></div></article>
-            <article class="paper-card planned" data-qualification="IAL-2018" data-unit="WMA14" data-status="planned"><div class="paper-content"><div class="paper-topline"><span class="paper-code">WMA14 · P4</span><span class="status planned">Planned</span></div><h4>Pure Mathematics 4</h4><p>Later pure mathematics content, including further algebra, vectors, differentiation and integration.</p><div class="paper-footer"><span>Future unit</span><span class="open">Coming later</span></div></div></article>
-          </div>
+    <section class="track ial" id="ial-track" aria-labelledby="ial-heading">
+      <div class="track-head">
+        <div>
+          <p class="track-code">2018 specification · unit-based</p>
+          <h2 id="ial-heading">International AS/A Level Mathematics</h2>
+          <p class="track-summary">Each unit is its own exam paper of 1 hour 30 minutes and 75 marks.</p>
         </div>
-        <div class="group">
-          <div class="group-heading"><h3>Application units</h3><span>S1 · M1 available</span></div>
-          <div class="paper-grid">
-            <a class="paper-card" href="statistics-1.html" data-qualification="IAL-2018" data-unit="WST01" data-status="available"><div class="paper-content"><div class="paper-topline"><span class="paper-code">WST01 · S1</span><span class="status ready">Available</span></div><h4>Statistics 1</h4><p>Data representation and summaries, probability, correlation and regression, discrete random variables and the Normal distribution.</p><div class="paper-footer"><span>1 h 30 min · 75 marks</span><span class="open">Open notes →</span></div></div></a>
-            <a class="paper-card" href="mechanics-1.html" data-qualification="IAL-2018" data-unit="WME01" data-status="available"><div class="paper-content"><div class="paper-topline"><span class="paper-code">WME01 · M1</span><span class="status ready">Available</span></div><h4>Mechanics 1</h4><p>Vectors, kinematics, particle dynamics, statics, moments and mathematical models in mechanics.</p><div class="paper-footer"><span>1 h 30 min · 75 marks</span><span class="open">Open notes →</span></div></div></a>
-          </div>
+      </div>
+
+      <a class="archive" href="past-papers.html">
+        <span class="archive-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></span>
+        <span><strong>IAL past papers</strong><small>P1, P2, S1 and M1 question papers with their matching mark schemes, on official Pearson links. Tick off papers and record your marks.</small></span>
+        <span class="archive-go">Browse papers →</span>
+      </a>
+
+      <div class="group">
+        <h3 class="group-title">Pure mathematics</h3>
+        <div class="grid">
+          <article class="unit-card" data-qualification="IAL-2018" data-unit="WMA11" data-unit-id="P1" data-status="available">
+            <div class="unit-top"><span class="unit-code">WMA11 · P1</span></div>
+            <h4><a class="card-link" href="pure-mathematics-1.html">Pure Mathematics 1</a></h4>
+            <p>Algebra and functions, coordinate geometry, trigonometry, differentiation and integration.</p>
+            <div class="progress" data-progress hidden></div>
+            <div class="unit-foot"><span>12 topics · 1 h 30 min · 75 marks</span><a class="card-secondary" href="past-papers.html?unit=P1">P1 past papers</a></div>
+          </article>
+          <article class="unit-card" data-qualification="IAL-2018" data-unit="WMA12" data-unit-id="P2" data-status="available">
+            <div class="unit-top"><span class="unit-code">WMA12 · P2</span></div>
+            <h4><a class="card-link" href="pure-mathematics-2.html">Pure Mathematics 2</a></h4>
+            <p>Proof, algebraic methods, circles, sequences and series, logarithms, trigonometry and P1 calculus applications.</p>
+            <div class="progress" data-progress hidden></div>
+            <div class="unit-foot"><span>12 topics · 1 h 30 min · 75 marks</span><a class="card-secondary" href="past-papers.html?unit=P2">P2 past papers</a></div>
+          </article>
+          <article class="unit-card planned" data-qualification="IAL-2018" data-unit="WMA13" data-status="planned">
+            <div class="unit-top"><span class="unit-code">WMA13 · P3</span><span class="badge">Planned</span></div>
+            <h4>Pure Mathematics 3</h4>
+            <p>Later pure mathematics content, including advanced algebra, trigonometry and calculus.</p>
+          </article>
+          <article class="unit-card planned" data-qualification="IAL-2018" data-unit="WMA14" data-status="planned">
+            <div class="unit-top"><span class="unit-code">WMA14 · P4</span><span class="badge">Planned</span></div>
+            <h4>Pure Mathematics 4</h4>
+            <p>Later pure mathematics content, including further algebra, vectors, differentiation and integration.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3 class="group-title">Application units</h3>
+        <div class="grid">
+          <article class="unit-card" data-qualification="IAL-2018" data-unit="WST01" data-unit-id="S1" data-status="available">
+            <div class="unit-top"><span class="unit-code">WST01 · S1</span></div>
+            <h4><a class="card-link" href="statistics-1.html">Statistics 1</a></h4>
+            <p>Data representation and summaries, probability, correlation and regression, discrete random variables and the Normal distribution.</p>
+            <div class="progress" data-progress hidden></div>
+            <div class="unit-foot"><span>8 topics · 1 h 30 min · 75 marks</span><a class="card-secondary" href="past-papers.html?unit=S1">S1 past papers</a></div>
+          </article>
+          <article class="unit-card" data-qualification="IAL-2018" data-unit="WME01" data-unit-id="M1" data-status="available">
+            <div class="unit-top"><span class="unit-code">WME01 · M1</span></div>
+            <h4><a class="card-link" href="mechanics-1.html">Mechanics 1</a></h4>
+            <p>Vectors, kinematics, particle dynamics, statics, moments and mathematical models in mechanics.</p>
+            <div class="progress" data-progress hidden></div>
+            <div class="unit-foot"><span>7 topics · 1 h 30 min · 75 marks</span><a class="card-secondary" href="past-papers.html?unit=M1">M1 past papers</a></div>
+          </article>
         </div>
       </div>
     </section>
-    <p class="portal-note">These are personal revision notes, not official Pearson materials. Check the current specification and examination information for final assessment requirements.</p>
+
+    <p class="portal-note">These are personal revision notes, not official Pearson materials. Check the current specification and examination information for final assessment requirements. Progress you mark here is saved only in this browser.</p>
   </main>
-  <footer>Edexcel International Mathematics revision portal</footer>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>Maths Notes · an independent revision portal for Pearson Edexcel International Mathematics.</p>
+      <p>Question papers and mark schemes © Pearson Education Ltd, linked from Pearson's website.</p>
+    </div>
+  </footer>
 </body>
 </html>

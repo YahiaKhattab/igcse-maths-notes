@@ -15,7 +15,7 @@
   const LINKED = ['public', 'assessment', 'specimen'];
   const UNLINKED = ['restricted', 'cancelled', 'not-offered', 'upcoming'];
   const STATUS_LABELS = {
-    public: 'PDF links', specimen: 'Combined Pearson booklet',
+    public: '', specimen: 'Combined Pearson booklet',
     assessment: '2021 assessment material', restricted: 'Centres only',
     cancelled: 'Exams cancelled', 'not-offered': 'Not offered',
     upcoming: 'Not yet sat', unverified: 'Public link not verified',
@@ -132,9 +132,60 @@
 
   function plural(n, one, many) { return `${n} ${n === 1 ? one : many}`; }
 
+  // The visitor's own record (done / mark out of 75), kept in this browser by assets/site.js.
+  const record = window.MathsNotes && window.MathsNotes.progress;
+  const MAX_MARK = 75; // every WMA11/WMA12/WST01/WME01 paper is out of 75
+  const paperKey = paper => `${paper.code}/${paper.variant} ${paper.session} ${paper.year}`;
+
+  function buildTracker(paper, row, label) {
+    const key = paperKey(paper);
+    const saved = record.getPaper(key) || {};
+    const box = element('div', 'tracker');
+    const done = element('label', 'done');
+    const check = element('input');
+    check.type = 'checkbox';
+    check.checked = !!saved.done;
+    done.append(check, 'Done', element('span', 'sr-only', ` (${label})`));
+    const score = element('label', 'score');
+    const input = element('input');
+    Object.assign(input, { type: 'number', min: '0', max: String(MAX_MARK), step: '1', inputMode: 'numeric', placeholder: '–' });
+    if (Number.isInteger(saved.score)) input.value = String(saved.score);
+    score.append(element('span', 'sr-only', `Mark out of ${MAX_MARK} (${label})`), input, element('span', '', `/${MAX_MARK}`));
+    score.lastChild.setAttribute('aria-hidden', 'true');
+    const error = element('p', 'score-error');
+    error.id = `err-${key.replace(/[^A-Za-z0-9]+/g, '-')}`;
+    error.hidden = true;
+    const save = () => {
+      const raw = input.value.trim();
+      const n = Number(raw);
+      if (raw !== '' && !(Number.isInteger(n) && n >= 0 && n <= MAX_MARK)) {
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', error.id);
+        error.textContent = `Enter a whole number of marks from 0 to ${MAX_MARK}.`;
+        error.hidden = false;
+        return;
+      }
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
+      error.hidden = true;
+      if (raw !== '') check.checked = true; // a mark means the paper is done
+      const value = check.checked || raw !== '' ? { done: check.checked } : null;
+      if (value && raw !== '') value.score = n;
+      record.setPaper(key, value);
+      row.classList.toggle('is-done', check.checked);
+    };
+    check.addEventListener('change', save);
+    input.addEventListener('change', save);
+    row.classList.toggle('is-done', !!saved.done);
+    box.append(done, score);
+    return [box, error];
+  }
+
   function buildRow(paper) {
     const row = element('article', 'paper-row');
     const name = element('div', 'session', paper.session === 'June' ? 'May / June' : paper.session === 'Specimen' ? '2018 specimen' : paper.session);
+    const status = element('span', 'status', STATUS_LABELS[paper.status]);
+    name.append(status);
     name.append(element('span', 'code', `${paper.code}/${paper.variant}${paper.variant === '01' ? '' : ' · Regional'}`));
     const label = `${paper.unit} ${paper.session} ${paper.year} ${paper.code}/${paper.variant}`;
     const actions = element('div', 'actions');
@@ -145,7 +196,14 @@
     } else if (paper.status === 'unverified' || paper.status === 'ms-unavailable') {
       actions.append(officialLink(data.catalogue, 'Check Pearson ↗', '', `Check Pearson: ${label}`));
     }
-    row.append(name, element('span', 'status', STATUS_LABELS[paper.status]), actions);
+    row.append(name, actions);
+    let error = null;
+    if (record && paper.qp) {
+      const [tracker, err] = buildTracker(paper, row, label);
+      row.append(tracker);
+      error = err;
+    }
+    if (error) row.append(error);
     if (paper.note) row.append(element('p', 'row-note', paper.note));
     return row;
   }
@@ -184,9 +242,46 @@
       if (paper.qp && paper.ms) paired++;
     });
     document.getElementById('result-count').textContent = `${plural(shown, 'entry', 'entries')} · ${plural(paired, 'QP/MS pair', 'QP/MS pairs')}`;
+    drawRecord();
     if (!shown) fragment.append(element('p', 'empty', 'No papers match these filters. Try another year or session, or reset the filters.'));
     results.replaceChildren(fragment);
   }
+
+  // "Your record" summary for the selected unit (all of its papers, whatever the filters).
+  function drawRecord() {
+    if (!record) return;
+    let box = document.getElementById('record');
+    if (!box) {
+      box = element('div', 'record');
+      box.id = 'record';
+      box.setAttribute('aria-live', 'polite');
+      document.querySelector('.results-heading').after(box);
+    }
+    const mine = papers.filter(p => p.unit === unit.id && p.qp);
+    const entries = mine.map(p => record.getPaper(paperKey(p))).filter(Boolean);
+    const done = entries.filter(e => e.done).length;
+    const scores = entries.filter(e => Number.isInteger(e.score)).map(e => e.score);
+    box.replaceChildren();
+    box.classList.toggle('is-empty', !done);
+    if (!done) {
+      box.append(`Tick “Done” as you finish each ${unit.id} paper and add your mark. Your record stays in this browser.`);
+      return;
+    }
+    const strong = element('strong', '', `${unit.id}: ${done} of ${mine.length} papers done`);
+    const progress = element('span', 'progress');
+    const track = element('span', 'progress-track');
+    const fill = element('span', 'progress-fill');
+    fill.style.width = `${Math.round(100 * done / mine.length)}%`;
+    track.append(fill);
+    progress.append(track);
+    box.append(strong, progress);
+    if (scores.length) {
+      const avg = scores.reduce((a, b) => a + b, 0) / scores.length;
+      const best = Math.max(...scores);
+      box.append(element('span', '', `Average ${avg.toFixed(1)}/${MAX_MARK} (${Math.round(100 * avg / MAX_MARK)}%) · best ${best}/${MAX_MARK}`));
+    }
+  }
+  window.addEventListener('mn:progress', drawRecord);
 
   function update() { saveLocation(); render(); }
 
