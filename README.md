@@ -15,6 +15,17 @@ A combined study portal for **International GCSE Mathematics A (4MA1), Higher ti
 
 Open `index.html` to choose a track. P3 and P4 notes are planned, not yet available.
 
+## Features
+
+- **Search** (press `/` or Ctrl/⌘ K on any page except 1H and 2H): finds topics, sub-sections and worked examples across the IAL notes. It reads the notes pages in the browser when first opened; there is no search index to rebuild.
+- **Worked examples** open in full or one step at a time ("Step by step").
+- **Revision progress**: each IAL topic ends with an "I've revised this topic" checkbox. Ticks show in the sidebar and as progress bars on the portal, which also offers "Continue where you left off".
+- **Past-paper record**: tick a paper as done and enter a mark out of 75; the archive shows the count, average and best mark for the unit.
+- **Light and dark themes**, following the device setting until the visitor chooses. Diagrams keep their light panel in the dark theme.
+- **Print layout** for the notes pages: navigation hidden and every worked solution open.
+
+Progress, marks and the theme choice are stored only in the visitor's browser (`localStorage`). Nothing is sent anywhere.
+
 Foundation papers are **not currently offered**. Their portal placeholders are intentionally commented out and retained for possible future use.
 
 ## P1, P2, S1 and M1 past papers
@@ -42,13 +53,13 @@ No package installation or build step is required. Open `index.html` directly, o
 python3 -m http.server 8000
 ```
 
-Then visit [localhost:8000](http://localhost:8000). An internet connection is needed for Pearson PDFs and externally loaded resources such as fonts and KaTeX.
+Then visit [localhost:8000](http://localhost:8000). An internet connection is needed for Pearson PDFs and for KaTeX, which loads from jsdelivr. The fonts are self-hosted in `assets/fonts/`. Search needs the site to be served over HTTP (it reads the notes pages with `fetch`), so it does not work when `index.html` is opened directly as a file.
 
 ## Deployment
 
 The site is hosted on **Vercel**, deployed by the project's Git integration from the repository root with no build step. Keep the HTML pages and their supporting files (including `assets/`) together at the site root, and check the Vercel dashboard after publishing changes.
 
-- `vercel.json` sets the security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`).
+- `vercel.json` sets the security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`) and a long cache lifetime for `assets/fonts/`.
 - `.vercelignore` keeps maintenance files (`scripts/`, `docs/`, `README.md`, `CLAUDE.md`, the workspace file) out of the deployed site.
 
 The old Netlify configuration has been removed.
@@ -56,9 +67,9 @@ The old Netlify configuration has been removed.
 ## Maintaining the portal
 
 - Keep IGCSE papers and IAL units in their separate tracks, with the correct qualification and paper codes.
-- Add a new notes file only when it is ready, then link it from `index.html` and update the visible availability count.
-- The IAL notes pages share their styles and behaviour: `assets/notes.css` and `assets/notes.js`. Change those files rather than adding inline styles or scripts to a single page.
-- Every IAL notes page has the same Units menu in its switcher pill (P1, P2, S1, M1). When a unit is added, add it to the menu on every notes page so the lists stay identical.
+- Add a new notes file only when it is ready, then link it from `index.html`.
+- Every page except 1H and 2H uses the shared design system in `assets/site.css` (tokens, fonts, app bar, search, themes) and `assets/site.js`. The IAL notes pages add `assets/notes.css` and `assets/notes.js`. Change those files rather than adding inline styles or scripts to a single notes page.
+- Every IAL notes page, and the archive, has the same Units menu in its app bar (P1, P2, S1, M1). When a unit is added, add it to every Units menu so the lists stay identical, and add it to the `UNITS` list at the top of `assets/site.js` so search and the portal progress bars include it.
 - Archive units come from the `units` list in `past-papers-data.js`. Adding a unit there (with its entries) adds its button and filters; no change to `past-papers.js` is needed.
 - Keep unfinished cards non-clickable. Do not enable Foundation placeholders unless that scope is deliberately added.
 - For archive updates, verify both PDF covers: unit, session, year and variant must match. Do not infer a working link from a filename pattern or bypass Pearson's access restrictions. Run the archive checks and update the checked date.
