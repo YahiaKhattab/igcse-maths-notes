@@ -7,4 +7,7 @@
     : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
   document.documentElement.classList.add('js'); // CSS hides worked solutions only when script can open them
+  // the browser's own toolbar matches the app bar
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', dark ? '#161c26' : '#fffefb');
 })();
