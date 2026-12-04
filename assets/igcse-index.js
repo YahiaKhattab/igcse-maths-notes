@@ -113,7 +113,6 @@ window.IGCSE_INDEX = {
    "type": "section",
    "section": "algebra",
    "title": "Important Notes",
-   "text": "Important Notes",
    "crumb": "IGCSE 1H · Algebra"
   },
   {
@@ -241,7 +240,6 @@ window.IGCSE_INDEX = {
    "type": "section",
    "section": "lines",
    "title": "Key Formulas",
-   "text": "Key Formulas",
    "crumb": "IGCSE 1H · Lines"
   },
   {
@@ -329,7 +327,6 @@ window.IGCSE_INDEX = {
    "type": "section",
    "section": "sets",
    "title": "Notation",
-   "text": "Notation",
    "crumb": "IGCSE 1H · Sets"
   },
   {
@@ -369,7 +366,6 @@ window.IGCSE_INDEX = {
    "type": "section",
    "section": "stats",
    "title": "Cumulative Frequency",
-   "text": "Cumulative Frequency",
    "crumb": "IGCSE 1H · Statistics"
   },
   {
@@ -409,7 +405,6 @@ window.IGCSE_INDEX = {
    "type": "section",
    "section": "physics",
    "title": "Key Formulas",
-   "text": "Key Formulas",
    "crumb": "IGCSE 1H · Physics Formulas"
   },
   {
@@ -449,7 +444,6 @@ window.IGCSE_INDEX = {
    "type": "section",
    "section": "probability",
    "title": "Example",
-   "text": "Example",
    "crumb": "IGCSE 1H · Probability"
   },
   {
@@ -497,7 +491,6 @@ window.IGCSE_INDEX = {
    "type": "section",
    "section": "trig3d",
    "title": "Steps",
-   "text": "Steps",
    "crumb": "IGCSE 1H · 3D Trigonometry"
   },
   {
@@ -505,7 +498,6 @@ window.IGCSE_INDEX = {
    "type": "section",
    "section": "trig3d",
    "title": "Worked Example",
-   "text": "Worked Example",
    "crumb": "IGCSE 1H · 3D Trigonometry"
   },
   {
@@ -521,7 +513,6 @@ window.IGCSE_INDEX = {
    "type": "section",
    "section": "percentage",
    "title": "Key Rule",
-   "text": "Key Rule",
    "crumb": "IGCSE 1H · Percentage"
   },
   {
@@ -529,7 +520,6 @@ window.IGCSE_INDEX = {
    "type": "section",
    "section": "percentage",
    "title": "Example",
-   "text": "Example",
    "crumb": "IGCSE 1H · Percentage"
   },
   {
@@ -577,7 +567,6 @@ window.IGCSE_INDEX = {
    "type": "section",
    "section": "currency",
    "title": "Example",
-   "text": "Example",
    "crumb": "IGCSE 1H · Currency Exchange"
   },
   {
@@ -1001,7 +990,6 @@ window.IGCSE_INDEX = {
    "type": "section",
    "section": "sequences",
    "title": "Worked Examples",
-   "text": "Worked Examples",
    "crumb": "IGCSE 2H · Sequences"
   },
   {
@@ -1209,7 +1197,6 @@ window.IGCSE_INDEX = {
    "type": "section",
    "section": "interest",
    "title": "Worked Examples",
-   "text": "Worked Examples",
    "crumb": "IGCSE 2H · Interest"
   },
   {
@@ -1305,7 +1292,6 @@ window.IGCSE_INDEX = {
    "type": "section",
    "section": "percentage",
    "title": "Example",
-   "text": "Example",
    "crumb": "IGCSE 2H · Percentage"
   },
   {
@@ -1361,7 +1347,6 @@ window.IGCSE_INDEX = {
    "type": "section",
    "section": "bearing",
    "title": "Worked Example",
-   "text": "Worked Example",
    "crumb": "IGCSE 2H · Bearing"
   },
   {
@@ -1417,7 +1402,6 @@ window.IGCSE_INDEX = {
    "type": "section",
    "section": "proofs",
    "title": "Worked Examples",
-   "text": "Worked Examples",
    "crumb": "IGCSE 2H · Proofs"
   }
  ]

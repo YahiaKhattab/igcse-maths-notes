@@ -40,6 +40,12 @@ function build() {
   for (const page of PAGES) {
     const html = lf(fs.readFileSync(path.join(ROOT, page.file), 'utf8'));
     source[page.id] = crypto.createHash('sha256').update(html).digest('hex');
+    // A text fragment scrolls to the FIRST match in the page, and 1H/2H render only one section at a
+    // time (Algebra when the page loads). A card text that appears anywhere else on the page could
+    // pull the visitor into the wrong section, so only text that occurs exactly once gets a fragment;
+    // the rest link to their section.
+    const pageText = text(html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')).toLowerCase();
+    const once = t => { const n = t.toLowerCase(), i = pageText.indexOf(n); return i >= 0 && pageText.indexOf(n, i + 1) < 0; };
     const starts = [...html.matchAll(/<div class="section" id="([^"]+)">/g)];
     starts.forEach((m, i) => {
       const id = m[1];
@@ -47,11 +53,11 @@ function build() {
       const headings = [...body.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map(h => text(h[1])).filter(Boolean);
       const topic = headings[0] || id;
       entries.push({ unit: page.id, type: 'topic', section: id, title: topic, crumb: `IGCSE ${page.id} · ${page.name}`, keys: headings.slice(1).join(' ') });
-      headings.slice(1).forEach(h => entries.push({ unit: page.id, type: 'section', section: id, title: cardTitle(h), text: h, crumb: `IGCSE ${page.id} · ${topic}` }));
+      headings.slice(1).forEach(h => entries.push({ unit: page.id, type: 'section', section: id, title: cardTitle(h), text: once(h) ? h : undefined, crumb: `IGCSE ${page.id} · ${topic}` }));
       for (const c of body.matchAll(/<div class="card-title">([\s\S]*?)<\/div>/g)) {
         const full = text(c[1]);
         if (!full) continue;
-        entries.push({ unit: page.id, type: 'section', section: id, title: cardTitle(full), text: full, crumb: `IGCSE ${page.id} · ${topic}` });
+        entries.push({ unit: page.id, type: 'section', section: id, title: cardTitle(full), text: once(full) ? full : undefined, crumb: `IGCSE ${page.id} · ${topic}` });
       }
     });
   }
