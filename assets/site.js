@@ -286,6 +286,8 @@
 
       input.addEventListener('input', render);
       input.addEventListener('keydown', e => {
+        // a type="search" field would otherwise spend the first Escape clearing its text
+        if (e.key === 'Escape') { e.preventDefault(); dialog.close(); return; }
         const first = list.querySelector('a');
         if (e.key === 'ArrowDown' && first) { e.preventDefault(); first.focus(); }
         if (e.key === 'Enter' && first) { e.preventDefault(); first.click(); }
